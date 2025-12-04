@@ -14,8 +14,12 @@ adrMobil createElemenParent(string id, string nama) {
 }
 
 void insertFirstParent(ListParent &L, adrMobil P) {
-    P->next = L.first;
-    L.first = P;
+    if (L.first == nullptr) {
+        L.first = P;
+    } else {
+        P->next = L.first;
+        L.first = P;
+    }
 }
 
 void insertLastParent(ListParent &L, adrMobil P) {
@@ -42,6 +46,8 @@ void deleteFirstParent(ListParent &L, adrMobil &P) {
         P = L.first;
         L.first = P->next;
         P->next = nullptr;
+    } else {
+        P = nullptr;
     }
 }
 
@@ -49,10 +55,13 @@ void deleteLastParent(ListParent &L, adrMobil &P) {
     if (L.first == nullptr){
         return;
     } else if (L.first->next == nullptr) {
-        deleteFirstParent(L, P);
+        P = L.first;
+        L.first = nullptr;
     } else {
         adrMobil Q = L.first;
-        while (Q->next->next != nullptr) Q = Q->next;
+        while (Q->next->next != nullptr) {
+            Q = Q->next;
+        }
         P = Q->next;
         Q->next = nullptr;
     }
@@ -63,6 +72,8 @@ void deleteAfterParent(adrMobil prec, adrMobil &P) {
         P = prec->next;
         prec->next = P->next;
         P->next = nullptr;
+    } else {
+        P = nullptr;
     }
 }
 
