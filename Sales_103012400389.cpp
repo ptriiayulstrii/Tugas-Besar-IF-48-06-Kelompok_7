@@ -1,73 +1,68 @@
-#include "sales.h"
+#include "Header.h"
 
-void createListChild(ListChild &L){
-    L.first = nullptr;
-}
-
-adrSales createElemenChild(string id, string nama){
-    adrSales C = new Sales;
-    C->idSales = id;
-    C->namaSales = nama;
+adrSales createElementChild(infotypeC x) {
+    adrSales C = new elmChild;
+    C->info = x;
     C->next = nullptr;
-    C->child = nullptr;
     return C;
 }
 
-void insertFirstChild(ListChild &L, adrSales C){
-    if (L.first == nullptr){
-        L.first = C;
-    } else {
-        C->next = L.first;
-        L.first = C;
+void insertFirstChild(adrMobil P, adrSales C) {
+    if(P->firstChild == nullptr){
+        P->firstChild = C;
+    }else {
+        C->next = P->firstChild;
+        P->firstChild = C;
     }
 }
 
-void insertLastChild(ListChild &L, adrSales C){
-    if (L.first = nullptr) {
-        L.first = C;
+void insertLastChild(adrMobil P, adrSales C) {
+    if (P->firstChild == nullptr) {
+        P->firstChild = C;
     } else {
-        adrSales P = L.first;
-        while ( P->next != nullptr){
-            P = P->next;
+        adrSales Q = P->firstChild;
+        while (Q->next != nullptr) {
+            Q = Q->next;
         }
-        P->next = C;
+        Q->next = C;
     }
 }
 
-void insertAfterChild(adrSales prec, adrSales C){
+void insertAfterChild(adrMobil P, adrSales prec, adrSales C) {
     if (prec != nullptr) {
         C->next = prec->next;
         prec->next = C;
     }
 }
 
-void deleteFirstChild(ListChild &L, adrSales &C){
-    if (L.first != nullptr) {
-        C = L.first;
-        L.first = C->next;
+void deleteFirstChild(adrMobil P, adrSales &C) {
+    if(P->firstChild == nullptr){
+        C = nullptr;
+    } else {
+        C = P->firstChild;
+        P->firstChild = C->next;
         C->next = nullptr;
-    } else {
-        C = nullptr;
     }
 }
 
-void deleteLastChild(ListChild &L, adrSales &C){
-    if (L.first == nullptr){
+void deleteLastChild(adrMobil P, adrSales &C) {
+    if (P->firstChild == nullptr) {
         C = nullptr;
-    }else if (L.first->next == nullptr){
-        C = L.first;
-        L.first = nullptr;
+    } else if (P->firstChild->next == nullptr) {
+        C = P->firstChild;
+        P->firstChild = nullptr;
     } else {
-        adrSales P = L.first;
-        while ( P->next->next != nullptr){
-            P = P->next;
+        adrSales Q = P->firstChild;
+        while (Q->next->next != nullptr) {
+            Q = Q->next;
         }
-        C = P->next;
-        P->next = nullptr;
+        C = Q->next;
+        Q->next = nullptr;
     }
+
 }
 
-void deleteAfterChild(adrSales prec, adrSales &C){
+void deleteAfterChild(adrMobil P, adrSales prec, adrSales &C) {
     if (prec != nullptr && prec->next != nullptr) {
         C = prec->next;
         prec->next = C->next;
@@ -75,23 +70,28 @@ void deleteAfterChild(adrSales prec, adrSales &C){
     } else {
         C = nullptr;
     }
+
 }
 
-adrSales findElemenChild(ListChild L, string id){
-    adrSales C = L.first;
+adrSales findElementChild(adrMobil P, string idMobil) {
+    adrSales C = P->firstChild;
     while (C != nullptr) {
-        if (C->idSales == id) {
-                return C;
-        }
+        if (C->info.idMobil == idMobil) return C;
         C = C->next;
     }
     return nullptr;
 }
 
-void viewChild(ListChild L){
-    adrSales C = L.first;
+void viewChild(adrMobil P) {
+    adrSales C = P->firstChild;
+    if (C == nullptr) {
+        cout << "   (Tidak ada mobil)\n";
+        return;
+    }
     while (C != nullptr) {
-        cout << "- " << C->idSales << " | " << C->namaSales << endl;
+        cout << "   Mobil: " << C->info.idMobil
+             << " | " << C->info.namaMobil
+             << " | Harga: " << C->info.harga << endl;
         C = C->next;
     }
 }

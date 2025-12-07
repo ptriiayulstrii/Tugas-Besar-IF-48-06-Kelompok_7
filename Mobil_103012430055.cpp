@@ -1,20 +1,21 @@
-#include "mobil.h"
+#include "header.h"
 
-void createListParent(ListParent &L) {
+void createListParent(listParent &L) {
     L.first = nullptr;
 }
 
-adrMobil createElemenParent(string id, string nama) {
-    adrMobil P = new Mobil;
+adrMobil createElementParent(infotypeP x) {
+    adrMobil P = new elmParent;
     P->idMobil = id;
     P->namaMobil = nama;
+    P->info = x;
     P->next = nullptr;
-    P->child = nullptr;
+    P->firstChild = nullptr;
     return P;
 }
 
-void insertFirstParent(ListParent &L, adrMobil P) {
-    if (L.first == nullptr) {
+void insertFirstParent(listParent &L, adrMobil P) {
+    if(L.first == nullptr){
         L.first = P;
     } else {
         P->next = L.first;
@@ -22,41 +23,40 @@ void insertFirstParent(ListParent &L, adrMobil P) {
     }
 }
 
-void insertLastParent(ListParent &L, adrMobil P) {
-    if (L.first == nullptr){
-        insertFirstParent(L, P);
+void insertLastParent(listParent &L, adrMobil P) {
+    if (L.first == nullptr) {
+        L.first = P;
     } else {
         adrMobil Q = L.first;
         while (Q->next != nullptr) {
-                Q = Q->next;
+            Q = Q->next;
         }
         Q->next = P;
     }
 }
 
-void insertAfterParent(adrMobil prec, adrMobil P) {
+void insertAfterParent(listParent &L, adrMobil prec, adrMobil P) {
     if (prec != nullptr) {
         P->next = prec->next;
         prec->next = P;
     }
 }
 
-void deleteFirstParent(ListParent &L, adrMobil &P) {
+void deleteFirstParent(listParent &L, adrMobil P) {
     if (L.first != nullptr) {
-        P = L.first;
+        adrMobil P = L.first;
         L.first = P->next;
-        P->next = nullptr;
+        deleteAllChild(P);
     } else {
         P = nullptr;
     }
 }
 
-void deleteLastParent(ListParent &L, adrMobil &P) {
+void deleteLastParent(listParent &L, adrMobil P) {
     if (L.first == nullptr){
         return;
     } else if (L.first->next == nullptr) {
-        P = L.first;
-        L.first = nullptr;
+        P = L.first; L.first = nullptr;
     } else {
         adrMobil Q = L.first;
         while (Q->next->next != nullptr) {
@@ -67,7 +67,7 @@ void deleteLastParent(ListParent &L, adrMobil &P) {
     }
 }
 
-void deleteAfterParent(adrMobil prec, adrMobil &P) {
+void deleteAfterParent(listParent &L, adrMobil prec,  adrMobil P) {
     if (prec != nullptr && prec->next != nullptr) {
         P = prec->next;
         prec->next = P->next;
@@ -77,21 +77,25 @@ void deleteAfterParent(adrMobil prec, adrMobil &P) {
     }
 }
 
-adrMobil findElemenParent(ListParent L, string id) {
+adrMobil findElementParent(listParent L, string id) {
     adrMobil P = L.first;
     while (P != nullptr) {
-        if (P->idMobil == id) {
-                return P;
+        if (P->info.idSales == id){
+            return P;
         }
         P = P->next;
     }
     return nullptr;
 }
 
-void viewParent(ListParent L) {
+void viewParent(listParent L) {
     adrMobil P = L.first;
     while (P != nullptr) {
-        cout << "- " << P->idMobil << " | " << P->namaMobil << endl;
+        cout << "ID Sales: " << P->info.idSales
+             << " | Nama: " << P->info.namaSales << endl;
+        viewChild(P);
+
+        cout << "------------------------\n";
         P = P->next;
     }
 }
