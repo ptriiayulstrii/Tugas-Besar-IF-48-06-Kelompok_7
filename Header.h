@@ -1,64 +1,61 @@
-#ifndef HEADER_H
-#define HEADER_H
+#ifndef HEADER_H_INCLUDED
+#define HEADER_H_INCLUDED
 
 #include <iostream>
 #include <string>
 using namespace std;
 
-typedef struct elmChild *adrSales;
-typedef struct elmParent *adrMobil;
+typedef struct Mobil *adrMobil;
+typedef struct Sales *adrSales;
 
-struct infotypeP {
+struct Sales {
     string idSales;
     string namaSales;
-};
-
-struct infotypeC {
-    string idMobil;
-    string namaMobil;
-    int harga;
-};
-
-struct elmChild {
-    infotypeC info;
+    float total;
     adrSales next;
 };
 
-struct elmParent {
-    infotypeP info;
+struct Mobil {
+    string idMobil;
+    string namaMobil;
+    float harga;
     adrMobil next;
     adrSales firstChild;
 };
 
-
-struct listParent {
+struct ListParent {
     adrMobil first;
 };
 
-void createListParent(listParent &L);
-adrMobil createElementParent(infotypeP x);
-void insertFirstParent(listParent &L, adrMobil P);
-void insertLastParent(listParent &L, adrMobil P);
-void insertAfterParent(listParent &L, adrMobil prec, adrMobil P);
-void deleteFirstParent(listParent &L, adrMobil P);
-void deleteLastParent(listParent &L, adrMobil P);
-void deleteAfterParent(listParent &L, adrMobil prec, adrMobil P);
-adrMobil findElementParent(listParent L, string id);
-void viewParent(listParent L);
-void deleteByIDParent(listParent &L, string idMobil);
-void deleteAllChild(adrMobil P);
+void createListParent(ListParent &L);
+adrMobil createElemenParent(string id, string nama, float harga);
+void insertFirstParent(ListParent &L, adrMobil P);
+void insertLastParent(ListParent &L, adrMobil P);
+void insertAfterParent(adrMobil prec, adrMobil P);
+void deleteFirstParent(ListParent &L, adrMobil &P);
+void deleteLastParent(ListParent &L, adrMobil &P);
+void deleteAfterParent(adrMobil prec, adrMobil &P);
+adrMobil findElemenParent(ListParent L, string id);
+void viewParent(ListParent L);
+void hitungTotalHarga(ListParent L);
+void showBestSales(ListParent L);
 
-adrSales createElementChild(infotypeC x);
+adrSales createElemenChild(string id, string nama);
 void insertFirstChild(adrMobil P, adrSales C);
 void insertLastChild(adrMobil P, adrSales C);
 void insertAfterChild(adrMobil P, adrSales prec, adrSales C);
 void deleteFirstChild(adrMobil P, adrSales &C);
-void deleteLastChild(adrMobil P,adrSales &C);
+void deleteLastChild(adrMobil P, adrSales &C);
 void deleteAfterChild(adrMobil P, adrSales prec, adrSales &C);
-adrSales findElementChild(adrMobil P, string idMobil);
+adrSales findElemenChild(adrMobil P, string id);
 void viewChild(adrMobil P);
+void viewAllChild(ListParent L);
+void hitungTotalSales(adrMobil P);
+void showSalesByMobil(ListParent L, string idMobil);
 
-void menuAdmin(listParent &LP);
-void menuUser(listParent LP);
+void menuUser(ListParent &LP);
+void menuAdmin(ListParent &L);
 
-#endif
+
+#endif // HEADER_H_INCLUDED
+

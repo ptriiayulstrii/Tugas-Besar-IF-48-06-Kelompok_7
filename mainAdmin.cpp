@@ -1,84 +1,121 @@
-#include "header.h"
+#include "Header.h"
 
-void menuAdmin(listParent &LP) {
-    int menu = -1;
-
-    while (menu != 0) {
-        cout << "\n=== MENU ADMIN ===\n";
-        cout << "1. DEMO Mobil\n";
-        cout << "2. DEMO Sales\n";
-        cout << "3. Studi Case\n";
-        cout << "0. Kembali\n";
+void menuAdmin(ListParent &L) {
+    int pilih = -1;
+    while (pilih != 0) {
+        cout << "=== MENU ADMIN ===" << endl;
+        cout << "1. Insert Mobil (First)" << endl;
+        cout << "2. Insert Mobil (Last)" << endl;
+        cout << "3. Insert Mobil (After)" << endl;
+        cout << "4. Delete Mobil (First)" << endl;
+        cout << "5. Delete Mobil (Last)" << endl;
+        cout << "6. Delete Mobil (After)" << endl;
+        cout << "7. Tampilkan Semua Mobil" << endl;
+        cout << "8. Hitung Total Penjualan Sales per Mobil" << endl;
+        cout << "9. Tampilkan Sales Terbaik" << endl;
+        cout << "0. Kembali" << endl;
         cout << "Pilih: ";
-        cin >> menu;
+        cin >> pilih;
 
-        if(menu == 1){
-            int m = -1;
-            while(m != 0){
-                cout << "\n=== MENU ADMIN ===\n";
-                cout << "1. Tambah Sales\n";
-                cout << "2. Hapus Sales\n";
-                cout << "3. Tampilkan Semua Sales\n";
-                cout << "4. Tambah Mobil ke Sales\n";
-                cout << "5. Hapus Mobil dari Sales\n";
-                cout << "6. Lihat Mobil milik 1 Sales\n";
-                cout << "0. Kembali\n";
-                cout << "Pilih: ";
-                cin >> menu;
+        if (pilih == 1) {
+            string id, nama; float harga;
+            cout << "ID Mobil   : "; cin >> id;
+            cout << "Nama Mobil : "; cin >> nama;
+            cout << "Harga      : "; cin >> harga;
+            adrMobil P = createElemenParent(id, nama, harga);
+            insertFirstParent(L, P);
+            cout << "Data berhasil ditambahkan (insert first)." << endl;
+        }else if (pilih == 2) {
+            string id, nama; float harga;
+            cout << "ID Mobil   : "; cin >> id;
+            cout << "Nama Mobil : "; cin >> nama;
+            cout << "Harga      : "; cin >> harga;
+            adrMobil P = createElemenParent(id, nama, harga);
+            insertLastParent(L, P);
+            cout << "Data berhasil ditambahkan (insert last)." << endl;
+        }else if (pilih == 3) {
+            string idPrec, id, nama; float harga;
+            cout << "ID Mobil Sebelumnya: "; cin >> idPrec;
+            adrMobil prec = findElemenParent(L, idPrec);
+            if (prec != nullptr) {
+                cout << "ID Mobil Baru   : "; cin >> id;
+                cout << "Nama Mobil Baru : "; cin >> nama;
+                cout << "Harga           : "; cin >> harga;
+                adrMobil P = createElemenParent(id, nama, harga);
+                insertAfterParent(prec, P);
+                cout << "Data berhasil ditambahkan (insert after)." << endl;
+            } else {
+                cout << "Mobil dengan ID tersebut tidak ditemukan." << endl;
             }
+        }else if (pilih == 4) {
+            string id;
+            cout << "ID Mobil yang akan dihapus: "; cin >> id;
+            adrMobil P = L.first;
+            adrMobil prec = nullptr;
 
-        } else if (menu == 2) {
-            int s = -1;
-            while (s != 0) {
-                cout << "\n=== DEMO SALES ===\n";
-                cout << "1. createListSales\n";
-                cout << "2. createElemenSales\n";
-                cout << "3. insertFirstChild\n";
-                cout << "4. insertLastChild\n";
-                cout << "5. insertAfteChildr\n";
-                cout << "6. deleteFirstChild\n";
-                cout << "7. deleteLastChild\n";
-                cout << "8. deleteAfterChild\n";
-                cout << "9. findElemenSales\n";
-                cout << "10. viewSales\n";
-                cout << "0. Kembali\n";
-                cout << "Pilih: ";
-                cin >> s;
+            if (P == nullptr) {
+                cout << "List mobil masih kosong." << endl;
+            } else if (P->idMobil == id) {
+                deleteFirstParent(L, P);
+                cout << "Data berhasil dihapus (delete first)." << endl;
+            } else {
+                while (P != nullptr && P->idMobil != id) {
+                    prec = P;
+                    P = P->next;
+                }
+                if (P != nullptr) {
+                    deleteAfterParent(prec, P);
+                    cout << "Data berhasil dihapus." << endl;
+                } else {
+                    cout << "Mobil dengan ID tersebut tidak ditemukan." << endl;
+                }
             }
-        } else if(menu == 3){
-            int pilih = -1;
-            while(pilih != 0){
-                cout << "\n === MENU ADMIN ===\n";
-                cout << "1. Tambah Mobil\n";
-                cout << "2. Tambah Sales\n";
-                cout << "3. Hubungkan Sales ke Mobil\n";
-                cout << "4. Lihat Semua Mobil\n";
-                cout << "5. Lihat Semua Sales\n";
-                cout << "6. Lihat Sales yang mempromosikan suatu Mobil\n";
-                cout << "7. Lihat Mobil yang dipromosikan suatu Sales\n";
-                cout << "0. Kembali ke Main Menu\n";
-                cout << "Pilih: ";
-                cin >> menu;
+        }else if (pilih == 5) {
+            string id;
+            cout << "ID Mobil yang akan dihapus: "; cin >> id;
+            adrMobil P = L.first;
+            adrMobil prec = nullptr;
+
+            if (P == nullptr) {
+                cout << "List mobil masih kosong." << endl;
+            } else if (P->next == nullptr && P->idMobil == id) {
+                deleteFirstParent(L, P);
+                cout << "Data berhasil dihapus (satu data)." << endl;
+            } else {
+                while (P->next != nullptr && P->next->idMobil != id) {
+                    P = P->next;
+                }
+                if (P->next != nullptr) {
+                    deleteAfterParent(P, prec);
+                    cout << "Data berhasil dihapus." << endl;
+                } else {
+                    cout << "Mobil dengan ID tersebut tidak ditemukan." << endl;
+                }
             }
-            if (pilih == 1){
-                infotypeC z;
-                cout << "ID Mobil: ";
-                cin >> z.idMobil;
-                cout << "Nama Mobil: ";
-                cin >> z.namaMobil;
-                cout << "Harga Mobil: ";
-                cin >> z.harga;
-                insertLastParent(LP, createElemenParent(x));
-                cout << "Mobil berhasil ditambahkan!\n";
-
-            } else if(pilih == 2){
-                infotypeP x;
-                cout << "ID Sales: ";
-                cin >> x.idSales;
-                cout << "Nama Sales: ";
-                cin >> x.namaSales;
-
-                adrSales = createElementChild(id, nama);
+        }else if (pilih == 6) {
+            string idPrec;
+            cout << "ID Mobil Sebelumnya: "; cin >> idPrec;
+            adrMobil prec = findElemenParent(L, idPrec);
+            if (prec != nullptr && prec->next != nullptr) {
+                adrMobil P;
+                deleteAfterParent(prec, P);
+                cout << "Data berhasil dihapus (delete after)." << endl;
+            } else {
+                cout << "Data setelah ID tersebut tidak ada." << endl;
             }
-
-
+        }else if (pilih == 7) {
+            viewParent(L);
+        }else if (pilih == 8) {
+            string idMobil;
+            cout << "ID Mobil: "; cin >> idMobil;
+            adrMobil P = findElemenParent(L, idMobil);
+            if (P != nullptr) {
+                hitungTotalSales(P);
+            } else {
+                cout << "Mobil tidak ditemukan." << endl;
+            }
+        }else if (pilih == 9) {
+            showBestSales(L);
+        }
+    }
+}
